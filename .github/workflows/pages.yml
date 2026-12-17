@@ -20,17 +20,28 @@ jobs:
         with:
           node-version: '22'
       - run: node --check web/core.js && node --check web/worker.js && node --check web/app.js && node --check web/pano-core.js && node --check web/pano-capture.js && node web/test-core.cjs && node web/test-pano.cjs
-  deploy:
+  package:
     needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.name.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - id: name
+        run: echo "value=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: ${{ steps.name.outputs.value }}
+          path: web
+  deploy:
+    needs: package
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: ${{ needs.package.outputs.artifact_name }}
