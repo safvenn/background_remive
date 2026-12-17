@@ -15,5 +15,6 @@ return out}
 function hull(points){const p=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(p.length<3)return [];const a=[],b=[];for(const q of p){while(a.length>1&&turn(a[a.length-2],a[a.length-1],q)<=0)a.pop();a.push(q)}for(const q of p.slice().reverse()){while(b.length>1&&turn(b[b.length-2],b[b.length-1],q)<=0)b.pop();b.push(q)}return a.slice(0,-1).concat(b.slice(0,-1))}
 function area(p){return Math.abs(p.reduce((s,q,i)=>{const n=p[(i+1)%p.length];return s+q[0]*n[1]-q[1]*n[0]},0))/2}
 function inside(p,x,y){if(p.length<3)return false;let yes=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])yes=!yes}return yes}
-const api={dot,cross,unit,mul,rotation,ray,poseFromPair,render,hull,area,inside};if(typeof module!=="undefined")module.exports=api;else g.OC=api;
+function coverCrop(sw,sh,dw,dh){if(![sw,sh,dw,dh].every(v=>Number.isFinite(v)&&v>0))throw new Error("Invalid image dimensions");const scale=Math.max(dw/sw,dh/sh),w=dw/scale,h=dh/scale;return {x:(sw-w)/2,y:(sh-h)/2,w,h}}
+const api={dot,cross,unit,mul,rotation,ray,poseFromPair,render,hull,area,inside,coverCrop};if(typeof module!=="undefined")module.exports=api;else g.OC=api;
 })(globalThis);

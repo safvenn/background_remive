@@ -9,3 +9,8 @@ for(let i=3;i<data.length;i+=4)data[i]=255;
 const r=C.render({width:32,height:16,data},16,12,65,C.rotation(180,0));
 assert.equal(r.length,16*12*4);assert.equal(r[0],120);assert.equal(r[3],255);
 console.log("Geometry, rotation recovery, polygon and projection tests passed");
+
+assert.deepEqual(C.coverCrop(1920,1080,640,480),{x:240,y:0,w:1440,h:1080});
+assert.deepEqual(C.coverCrop(480,640,480,640),{x:0,y:0,w:480,h:640});
+assert.throws(()=>C.coverCrop(0,640,480,640));
+console.log("Fixed background aspect-ratio checks passed");
