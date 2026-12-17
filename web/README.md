@@ -19,3 +19,6 @@ Select Fixed background image to upload a normal JPG/PNG or any supported browse
 
 ### Mobile photo picker recovery
 Selecting a background photo no longer intentionally shuts down the camera if the browser hides the page for the native file picker. The app attempts to resume playback when the picker closes and shows a Resume camera button if the device has interrupted the stream. Camera rendering is independent of hand model initialization; hand tracking errors keep the raw camera preview available. The underlying video remains mounted with inline playback for iOS. Background images are retained during reconnects. Actual mobile testing is still needed.
+
+### Clean output mode
+Start the camera and choose a background, then select Only invisible frame or the fullscreen icon. Clean view shows only the composited camera frame, without fingertip markers, outline, FPS or setup controls; tap the output or press Escape to return. Aspect ratio is preserved. Tracking settings remain unchanged outside clean view. Camera interruptions return to the setup interface for recovery.
