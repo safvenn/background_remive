@@ -18,3 +18,7 @@ $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=++l
 $("mode").onchange=()=>{initWorker();message($("mode").value==="static"?"Capture the room with nobody in view.":"Upload a 2:1 panorama and rotate from its capture point.")};$("fov").oninput=()=>$("fovLabel").textContent=$("fov").value+"°";$("fov").onchange=initWorker;
 $("fullscreen").onclick=async()=>{const stage=$("stage");if(document.fullscreenElement){await document.exitFullscreen();return}if(stage.classList.contains("expanded")){stage.classList.remove("expanded");return}try{if(stage.requestFullscreen)await stage.requestFullscreen();else stage.classList.add("expanded")}catch{stage.classList.add("expanded")}};
 window.addEventListener("pagehide",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden&&active)stop()});
+// Shared camera ownership: panorama studio stops the live effect before opening.
+window.addEventListener("omnicloak:panorama-open",()=>{stop();$("start").disabled=true;});
+window.addEventListener("omnicloak:panorama-close",()=>{$("start").disabled=false;});
+window.addEventListener("omnicloak:panorama-use",e=>{loadId++;pano=e.detail.image;$("mode").value="pano";$("fov").value=e.detail.fov;$("fovLabel").textContent=e.detail.fov+"°";face="environment";message("Captured panorama ready. Start camera, keep the same lens position and show both hands.");initWorker();});

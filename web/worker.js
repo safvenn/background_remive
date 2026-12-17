@@ -2,7 +2,7 @@
 importScripts("core.js","https://cdn.jsdelivr.net/npm/jsfeat@0.0.8/build/jsfeat-min.js");
 let pano,refs=[],w,h,fov,ow,oh,last=-1,frameCount=0,corners=[];
 const J=self.jsfeat,C=self.OC;
-function extract(data,excluded=[]){const gray=new J.matrix_t(w,h,J.U8_t|J.C1_t);J.imgproc.grayscale(data,w,h,gray);J.imgproc.gaussian_blur(gray,gray,3,0);while(corners.length<w*h)corners.push(new J.keypoint_t(0,0,0,0));const count=J.yape06.detect(gray,corners,18);const pts=corners.slice(0,count).sort((a,b)=>b.score-a.score).filter(p=>!excluded.some(poly=>C.inside(poly,p.x,p.y))).slice(0,420);if(!pts.length)return null;
+function extract(data,excluded=[]){const gray=new J.matrix_t(w,h,J.U8_t|J.C1_t);J.imgproc.grayscale(data,w,h,gray);J.imgproc.gaussian_blur(gray,gray,3,0);while(corners.length<w*h)corners.push(new J.keypoint_t(0,0,0,0));const count=J.yape06.detect(gray,corners,18);const pts=corners.slice(0,count).sort((a,b)=>b.score-a.score).filter(p=>!excluded.some(poly=>C.inside(poly,p.x,p.y))&&[-12,0,12].every(dy=>[-12,0,12].every(dx=>data[((p.y+dy)*w+p.x+dx)*4+3]>245))).slice(0,420);if(!pts.length)return null;
 for(const p of pts){let a=0,b=0;for(let y=-10;y<=10;y++)for(let x=-10;x<=10;x++){const v=gray.data[(p.y+y)*w+p.x+x];a+=x*v;b+=y*v}p.angle=Math.atan2(b,a)}
 const desc=new J.matrix_t(32,pts.length,J.U8_t|J.C1_t);J.orb.describe(gray,pts,pts.length,desc);return {pts:pts.map(p=>[p.x,p.y]),d:new Uint32Array(desc.data.buffer,desc.data.byteOffset,pts.length*8).slice()}}
 function pop(n){n=n-((n>>>1)&0x55555555);n=(n&0x33333333)+((n>>>2)&0x33333333);return (((n+(n>>>4))&0x0f0f0f0f)*0x01010101)>>>24}

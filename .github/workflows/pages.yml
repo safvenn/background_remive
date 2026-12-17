@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check web/core.js && node --check web/worker.js && node --check web/app.js && node web/test-core.cjs
+      - run: node --check web/core.js && node --check web/worker.js && node --check web/app.js && node --check web/pano-core.js && node --check web/pano-capture.js && node web/test-core.cjs && node web/test-pano.cjs
   deploy:
     needs: test
     runs-on: ubuntu-latest
